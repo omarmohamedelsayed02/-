@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>إتمام الحجز — عمرة وحج</title>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { taj: ['Tajawal','ui-sans-serif','system-ui'] },
+      colors: { brand: { 500:'#22d3ee', 600:'#06b6d4' }, night:'#0b1020' }
+    } }, darkMode:'class' };
+  </script>
+  <style>
+    body { font-family:'Tajawal',system-ui; }
+    .glass { background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04)); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.12); }
+    .grad { background-image:linear-gradient(90deg,#22d3ee,#60a5fa,#a78bfa); }
+    .shadow-glass { box-shadow:0 10px 30px -12px rgba(2,132,199,.45); }
+    .hide-scroll::-webkit-scrollbar { display:none; }
+  </style>
+
+</head>
+<body class="bg-slate-900 text-slate-50">
+
+<header class="max-w-5xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
+  <a href="index.html" class="text-xl font-extrabold"><i class="fa-solid fa-kaaba text-cyan-400"></i> عمرة وحج</a>
+  <a href="trips.html" class="opacity-85 hover:opacity-100">رجوع للرحلات</a>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 md:px-6 py-6">
+  <div class="grid md:grid-cols-3 gap-6">
+    <section class="md:col-span-2 glass rounded-2xl p-4 border border-white/10">
+      <h1 class="text-xl md:text-2xl font-extrabold mb-3">تفاصيل الحجز</h1>
+      <div id="tripSummary" class="flex gap-3 items-center border-b border-white/10 pb-3 mb-4"></div>
+
+      <form id="bookingForm" class="grid gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="grid gap-1">
+            <span>الاسم الكامل</span>
+            <input required name="fullname" class="bg-transparent border border-white/10 rounded-xl px-3 py-2" placeholder="اكتب اسمك">
+          </label>
+          <label class="grid gap-1">
+            <span>رقم الهاتف</span>
+            <input required name="phone" class="bg-transparent border border-white/10 rounded-xl px-3 py-2" placeholder="010...">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <label class="grid gap-1">
+            <span>رقم الجواز</span>
+            <input required name="passport" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+          </label>
+          <label class="grid gap-1">
+            <span>البريد الإلكتروني</span>
+            <input required name="email" type="email" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+          </label>
+          <label class="grid gap-1">
+            <span>عدد الأفراد</span>
+            <input required id="people" name="people" type="number" min="1" value="2" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <label class="grid gap-1">
+            <span>التاريخ</span>
+            <input required name="date" type="date" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+          </label>
+          <label class="grid gap-1">
+            <span>الباقة</span>
+            <select id="package" name="package" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+              <option value="stay">إقامة فقط</option>
+              <option value="transport">إقامة + تنقلات</option>
+              <option value="vip">VIP شامل</option>
+            </select>
+          </label>
+          <label class="grid gap-1">
+            <span>الخدمات الإضافية</span>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" name="extras" value="ziyarat"> جولة زيارات</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="extras" value="zamzam"> شحن زمزم</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="extras" value="private"> تنقل خاص</label>
+              <label class="flex items-center gap-2"><input type="checkbox" name="extras" value="insurance"> تأمين سفر</label>
+            </div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="opacity-80 text-sm">التكلفة التقديرية</div>
+            <div id="price" class="text-2xl font-extrabold">—</div>
+          </div>
+          <button class="px-5 py-3 rounded-xl grad text-white font-bold">تأكيد الحجز</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="glass rounded-2xl p-4 h-max border border-white/10">
+      <h3 class="font-bold mb-2">ملاحظات</h3>
+      <ul class="list-disc pe-5 space-y-1 text-sm opacity-90">
+        <li>الأسعار تقديرية وتتغير حسب التوفر.</li>
+        <li>إمكانية التقسيط حسب الشروط.</li>
+        <li>سيتم إرسال التأكيد عبر البريد أو واتساب.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<script src="booking.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ once:true, duration:700 });</script>
+</body>
+</html>

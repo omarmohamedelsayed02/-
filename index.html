@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>منصة عمرة وحج — احجز رحلتك</title>
+  <meta name="description" content="منصة عصرية لحجز رحلات العمرة والحج مع فلترة ديناميكية وباقات متعددة.">
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { taj: ['Tajawal','ui-sans-serif','system-ui'] },
+          colors: { brand: { 500: '#22d3ee', 600: '#06b6d4' }, night: '#0b1020' }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', system-ui; }
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
+    .grad { background-image: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa); }
+    .shadow-glass { box-shadow: 0 10px 30px -12px rgba(2,132,199,.45); }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+     option{ background-color: #ffffff; color: #000000; }
+  </style>
+
+</head>
+<body class="bg-slate-900 text-slate-50">
+<header class="sticky top-0 z-50 bg-slate-900/70 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center gap-3">
+    <a href="index.html" class="text-2xl font-extrabold flex items-center gap-2">
+      <i class="fa-solid fa-kaaba text-cyan-400"></i>
+      <span>عمرة</span><span class="text-cyan-300">وحج</span>
+    </a>
+    <nav class="hidden md:flex ms-auto items-center gap-6">
+      <a href="#offers" class="opacity-90 hover:opacity-100">العروض</a>
+      <a href="#packages" class="opacity-90 hover:opacity-100">الباقات</a>
+      <a href="#faq" class="opacity-90 hover:opacity-100">الأسئلة الشائعة</a>
+      <a href="trips.html" class="opacity-90 hover:opacity-100">كل الرحلات</a>
+    </nav>
+    <button id="menuBtn" class="ms-auto md:hidden glass px-3 py-2 rounded-xl"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 px-4 pb-3">
+    <a href="#offers" class="block py-2">العروض</a>
+    <a href="#packages" class="block py-2">الباقات</a>
+    <a href="#faq" class="block py-2">الأسئلة الشائعة</a>
+    <a href="trips.html" class="block py-2">كل الرحلات</a>
+  </div>
+</header>
+
+<section class="relative overflow-hidden">
+  <img src="img/bg.jpg" alt="الحرم" class="absolute inset-0 w-full h-full object-cover opacity-35">
+  <div class="absolute inset-0 bg-gradient-to-b from-slate-900/30 to-slate-900"></div>
+  <div class="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
+    <div class="max-w-3xl" data-aos="fade-up">
+      <p class="inline-block px-3 py-1 rounded-full glass">رحلات معتمدة • دعم على مدار الساعة</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold mt-3 mb-3">ابحث عن رحلتك المثالية إلى <span class="text-cyan-300">البيت الحرام</span></h1>
+      <p class="opacity-85 mb-6">اختَر نوع الرحلة والتاريخ والمدة ومستوى الفندق، وشاهد النتائج فورًا.</p>
+    </div>
+
+    <form id="heroSearch" class="grid md:grid-cols-5 gap-3 glass rounded-2xl p-3 border border-white/10" data-aos="zoom-in" data-aos-delay="100">
+      <select name="type" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">الكل</option>
+        <option value="عمرة">عمرة</option>
+        <option value="حج">حج</option>
+      </select>
+      <input type="date" name="date" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+      <select name="duration" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">المدة</option>
+        <option value="5">5 أيام</option>
+        <option value="7">7 أيام</option>
+        <option value="10">10 أيام</option>
+        <option value="14">14 يوم</option>
+      </select>
+      <select name="stars" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">مستوى الفندق</option>
+        <option value="3">3 نجوم</option>
+        <option value="4">4 نجوم</option>
+        <option value="5">5 نجوم</option>
+      </select>
+      <button class="px-4 py-2 rounded-xl grad text-white font-bold shadow-glass"><i class="fa-solid fa-magnifying-glass"></i> بحث</button>
+    </form>
+  </div>
+</section>
+
+<section id="offers" class="py-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl md:text-2xl font-extrabold">عروض مختارة</h2>
+      <a href="trips.html" class="opacity-85 hover:opacity-100">عرض الكل</a>
+    </div>
+    <div id="offersList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<section id="packages" class="py-12 bg-white/5">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <h2 class="text-xl md:text-2xl font-extrabold text-center mb-6">الباقات</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-5 border border-white/10" data-aos="fade-up">
+        <div class="text-lg font-bold mb-1">اقتصادية</div>
+        <div class="text-3xl font-extrabold mb-3">بدءًا من 16,000 ج</div>
+        <ul class="space-y-2 opacity-90">
+          <li><i class="fa-solid fa-hotel text-cyan-300"></i> فندق 3 نجوم</li>
+          <li><i class="fa-solid fa-bus text-cyan-300"></i> تنقلات مشتركة</li>
+          <li><i class="fa-solid fa-utensils text-cyan-300"></i> إفطار</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10" data-aos="fade-up" data-aos-delay="120">
+        <div class="text-lg font-bold mb-1">مميزة</div>
+        <div class="text-3xl font-extrabold mb-3">بدءًا من 24,000 ج</div>
+        <ul class="space-y-2 opacity-90">
+          <li><i class="fa-solid fa-hotel text-cyan-300"></i> فندق 4 نجوم</li>
+          <li><i class="fa-solid fa-van-shuttle text-cyan-300"></i> تنقلات</li>
+          <li><i class="fa-solid fa-bowl-food text-cyan-300"></i> إفطار + عشاء</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10" data-aos="fade-up" data-aos-delay="200">
+        <div class="text-lg font-bold mb-1">VIP</div>
+        <div class="text-3xl font-extrabold mb-3">بدءًا من 36,000 ج</div>
+        <ul class="space-y-2 opacity-90">
+          <li><i class="fa-solid fa-hotel text-cyan-300"></i> فندق 5 نجوم</li>
+          <li><i class="fa-solid fa-car text-cyan-300"></i> تنقلات خاصة</li>
+          <li><i class="fa-solid fa-utensils text-cyan-300"></i> 3 وجبات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-12">
+  <div class="max-w-5xl mx-auto px-4 md:px-6">
+    <h2 class="text-xl md:text-2xl font-extrabold text-center mb-6">الأسئلة الشائعة</h2>
+    <details class="glass p-4 rounded-2xl border border-white/10 mb-3">
+      <summary class="cursor-pointer font-bold">هل الأسعار شاملة التأشيرة؟</summary>
+      <p class="opacity-90 mt-2">حسب الباقة المختارة؛ يمكن إضافة التأشيرة مقابل تكلفة إضافية.</p>
+    </details>
+    <details class="glass p-4 rounded-2xl border border-white/10 mb-3">
+      <summary class="cursor-pointer font-bold">هل تتوفر رحلات عمرة طوال العام؟</summary>
+      <p class="opacity-90 mt-2">نعم، لدينا برامج عمرة مستمرة مع تواريخ مرنة.</p>
+    </details>
+    <details class="glass p-4 rounded-2xl border border-white/10">
+      <summary class="cursor-pointer font-bold">كيف يتم التأكيد بعد الحجز؟</summary>
+      <p class="opacity-90 mt-2">يتم التواصل عبر الهاتف أو واتساب لتأكيد البيانات والدفع.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <p>© <span id="year"></span> منصة عمرة وحج</p>
+    <div class="flex gap-3">
+      <a href="#" class="opacity-85 hover:opacity-100"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+      <a href="#" class="opacity-85 hover:opacity-100"><i class="fa-solid fa-phone"></i> 01000000000</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ once:true, duration:700 });</script>
+</body>
+</html>

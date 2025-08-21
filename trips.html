@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>كل الرحلات — عمرة وحج</title>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { taj: ['Tajawal','ui-sans-serif','system-ui'] },
+          colors: { brand: { 500: '#22d3ee', 600: '#06b6d4' }, night: '#0b1020' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', system-ui; }
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); }
+    .grad { background-image: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa); }
+    .shadow-glass { box-shadow: 0 10px 30px -12px rgba(2,132,199,.45); }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    option{ background-color: #ffffff; color: #000000; }
+  </style>
+
+</head>
+<body class="bg-slate-900 text-slate-50">
+
+<header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center gap-3">
+    <a href="index.html" class="text-2xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-kaaba text-cyan-400"></i> عمرة<span class="text-cyan-300">وحج</span></a>
+    <a href="index.html" class="ms-auto opacity-85 hover:opacity-100">الرئيسية</a>
+  </div>
+</header>
+
+<section class="relative">
+  <img src="img/bg.jpg" class="absolute inset-0 w-full h-full object-cover opacity-20" alt="bg">
+  <div class="relative max-w-7xl mx-auto px-4 md:px-6 py-6">
+    <div class="glass rounded-2xl p-4 border border-white/10 grid md:grid-cols-6 gap-3 sticky top-4 z-10">
+      <select id="type" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">الكل</option>
+        <option value="عمرة">عمرة</option>
+        <option value="حج">حج</option>
+      </select>
+      <input id="date" type="date" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+      <select id="duration" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">المدة</option>
+        <option value="5">5</option>
+        <option value="7">7</option>
+        <option value="10">10</option>
+        <option value="14">14</option>
+      </select>
+      <select id="stars" class="bg-transparent border border-white/10 rounded-xl px-3 py-2">
+        <option value="all">النجوم</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <input id="query" placeholder="فندق / مدينة" class="bg-transparent border border-white/10 rounded-xl px-3 py-2" />
+      <button id="reset" class="px-4 py-2 rounded-xl grad text-white font-bold">تصفير</button>
+    </div>
+
+    <div id="tripsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+    <div class="text-center mt-6"><button id="loadMore" class="px-4 py-2 rounded-xl border border-white/10">عرض المزيد</button></div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>AOS.init({ once:true, duration:700 });</script>
+</body>
+</html>
